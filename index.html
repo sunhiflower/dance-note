@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダンス練習ノート</title>
+  <meta name="theme-color" content="#7b4dff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ダンスノート">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>ダンス練習ノート</h1>
+  </header>
+
+  <div id="installHint" class="install-hint" hidden>
+    <p><strong>ホーム画面に追加してから使ってください。</strong><br>
+      Safari 下の共有ボタン（□に↑）→「ホーム画面に追加」。ホーム画面のアイコンから開くと、動画が消えにくくなります。<br>
+      ※ Safari で入れた動画やメモは、ホーム画面のアプリには引き継がれません。</p>
+    <button id="installHintClose" class="icon-btn" type="button" aria-label="閉じる">✕</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <form id="songForm" class="song-form">
+        <input type="text" id="songName" class="input" placeholder="曲名を入力" aria-label="曲名">
+        <button class="btn btn-primary" type="submit">＋ 曲を追加</button>
+      </form>
+      <input type="search" id="search" class="input" placeholder="曲名・パート名・メモを検索">
+      <ul id="songList" class="song-list"></ul>
+      <p id="listEmpty" class="list-empty">まだ曲がありません。<br>上で曲名を入れて追加してください。</p>
+      <p id="storageInfo" class="storage-info"></p>
+    </aside>
+
+    <main id="main" class="main"></main>
+  </div>
+
+  <dialog id="exportDialog" class="export-dialog">
+    <h2>メモを書き出す</h2>
+    <p class="muted small">「コピー」して、メモアプリや LINE などに貼り付けられます。</p>
+    <textarea id="exportText" class="input" rows="12" readonly></textarea>
+    <div class="dialog-actions">
+      <button id="exportCopy" class="btn btn-primary" type="button">コピー</button>
+      <button id="exportSave" class="btn" type="button">ファイルに保存</button>
+      <span class="spacer"></span>
+      <button id="exportClose" class="btn" type="button">閉じる</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
